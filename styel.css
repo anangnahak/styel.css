@@ -1,0 +1,283 @@
+/* ===============================
+   (1) GLOBAL: cegah halaman melebar (anti kepotong)
+   =============================== */
+html, body{
+  width: 100%;
+  overflow-x: hidden; /* halaman tidak bisa melebar ke samping */
+}
+
+img, table{
+  max-width: 100%;
+}
+
+/* ===============================
+   (2) BODY: background + font + ruang untuk footer fixed
+   =============================== */
+:root{
+  --footer-h: 64px; /* perkiraan tinggi footer */
+}
+
+body{
+  background: linear-gradient(120deg, #f1f0f6, #e1e2e6, #e6e9ed);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Supaya konten tidak tertutup footer */
+  padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom));
+}
+
+/* ===============================
+   (3) NAVBAR: gradient + brand
+   =============================== */
+.navbar-grad{
+  background: linear-gradient(135deg, #0d6efd, #2563eb, #7c3aed);
+}
+
+/* Logo navbar responsif (ikut mengecil di HP) */
+.brand-logo{
+  width: clamp(26px, 6vw, 40px);
+  height: auto;
+}
+
+.brand-text{
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+
+/* ===============================
+   (4) HEADER CARD: judul + badge
+   =============================== */
+.table-header-card{
+
+
+
+
+
+background: #ffffff;
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 8px 24px rgba(13,110,253,0.18),
+            0 12px 32px rgba(102,16,242,0.18);
+}
+
+.gradient-line{
+  height: 6px;
+  background: linear-gradient(90deg, #0d6efd, #20c997, #6610f2, #9b5de5);
+}
+
+.th-body{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+}
+
+.th-title{
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: .6px;
+  color: #111;
+}
+
+.th-sub{
+  font-size: 13px;
+  color: #6c757d;
+}
+
+.th-badge{
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(13,110,253,.45),
+              0 6px 18px rgba(102,16,242,.45);
+}
+
+/* =========================================================
+   (5) GLASS BOX
+   ========================================================= */
+.glass-box{
+  background: rgba(247, 248, 251, 0.85);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* =========================================================
+   (6) TABS HARI
+   ========================================================= */
+.jadwal-tabs{
+  gap: 10px;
+}
+
+.jadwal-tabs .nav-link{
+  font-weight: 800;
+}
+
+/* Warna tab aktif per hari */
+.jadwal-tabs .tab-senin.active{
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+.jadwal-tabs .tab-selasa.active{
+  background: #16a34a !important;
+  color: #fff !important;
+}
+
+
+
+
+.jadwal-tabs .tab-rabu.active{
+  background: #f59e0b !important;
+  color: #111827 !important;
+}
+
+.jadwal-tabs .tab-kamis.active{
+  background: #7c3aed !important;
+  color: #fff !important;
+}
+
+.jadwal-tabs .tab-jumat.active{
+  background: #ef4444 !important;
+  color: #fff !important;
+}
+
+/* Kotak tab-content */
+.jadwal-tabcontent{
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.55);
+}
+
+/* ===============================
+   (7) TAB CONTENT + TABLE
+   =============================== */
+.table-responsive{
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Kolom tabel (lebih aman daripada inline width) */
+.col-jam{
+  width: 70px;
+}
+
+.col-waktu{
+  width: 170px;
+}
+
+/* Kolom guru center total */
+.td-guru{
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* ===============================
+   (8) KONTEN GURU (kartu guru)
+   =============================== */
+.guru-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 10px;
+  max-width: 100%;
+}
+
+/* Foto fleksibel (ikut mengecil di HP) */
+.guru-img{
+  width: clamp(64px, 22vw, 90px);
+  height: clamp(82px, 28vw, 110px);
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Nama guru dalam box + anti melebar */
+.guru-name{
+  background: #e7f1ff;
+  color: #0b2f6a;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+  text-decoration: none;
+
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+
+
+
+/* ===============================
+   (9) FOOTER FIXED
+   =============================== */
+.footer-fixed{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1050;
+}
+
+.footer-neon{
+  background: linear-gradient(135deg, #0d6efd, #1437e5, #7209b7);
+  border-top: 2px solid rgba(255,255,255,0.15);
+  box-shadow: 0 -8px 30px rgba(0,0,0,.35);
+  min-height: var(--footer-h);
+}
+
+/* ===============================
+   (10) RESPONSIVE HP
+   =============================== */
+@media (max-width: 576px){
+
+  /* Header judul + badge jadi atas-bawah */
+  .th-body{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Padding glass lebih kecil */
+  .glass-box{
+    padding: 12px;
+  }
+
+  /* Tab lebih rapat */
+  .jadwal-tabs{
+    gap: 6px;
+  }
+
+  .jadwal-tabs .nav-link{
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Ukuran teks tabel */
+  table{
+    font-size: 12px;
+  }
+
+  th, td{
+    padding: 10px 8px;
+  }
+
+  /* Kolom mengecil di HP */
+  .col-jam{
+    width: 56px;
+  }
+
+  .col-waktu{
+    width: 130px;
+  }
+}
